@@ -3,7 +3,7 @@
 namespace Aspose\Barcode\Generation;
 
 use Aspose\Barcode\Bridge\PatchCodeParametersDTO;
-use Aspose\Barcode\Exception;
+use Exception;
 use Aspose\Barcode\Internal\BarcodeException;
 use Aspose\Barcode\Internal\Communicator;
 use Aspose\Barcode\Internal\ThriftConnection;
@@ -95,42 +95,6 @@ class PatchCodeParameters implements Communicator
     public function setFormat(int $value): void
     {
         $this->getPatchCodeParametersDto()->format = $value;
-    }
-
-    /**
-     * PatchCode format. Choose PatchOnly to generate single PatchCode. Use page format to generate Patch page with PatchCodes as borders.
-     * Default value: PatchFormat::PATCH_ONLY
-     *
-     * @return
-     * @deprecated This property is obsolete and will be removed in future releases. Instead, use the getFormat().
-     */
-    public function getPatchFormat(): int
-    {
-        try
-        {
-            return $this->getPatchCodeParametersDto()->format;
-        }
-        catch (Exception $ex)
-        {
-            throw new BarcodeException($ex->getMessage(), __FILE__, __LINE__);
-        }
-    }
-
-    /**
-     * PatchCode format. Choose PatchOnly to generate single PatchCode. Use page format to generate Patch page with PatchCodes as borders.
-     * Default value: PatchFormat::PATCH_ONLY
-     * @deprecated This property is obsolete and will be removed in future releases. Instead, use the setFormat().
-     */
-    public function setPatchFormat(int $value): void
-    {
-        try
-        {
-            $this->getPatchCodeParametersDto()->format = $value;
-        }
-        catch (Exception $ex)
-        {
-            throw new BarcodeException($ex->getMessage(), __FILE__, __LINE__);
-        }
     }
 
     /**

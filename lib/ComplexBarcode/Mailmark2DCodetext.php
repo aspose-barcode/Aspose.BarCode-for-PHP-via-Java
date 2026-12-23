@@ -2,7 +2,7 @@
 
 namespace Aspose\Barcode\ComplexBarcode;
 
-use Aspose\Barcode\Exception;
+use Exception;
 use Aspose\Barcode\Internal\BarcodeException;
 use Aspose\Barcode\Internal\ThriftConnection;
 
@@ -175,12 +175,64 @@ final class Mailmark2DCodetext extends IComplexCodetext
      * "9" - Standard (Network Access)
      *
      * @return string class of the item
+     * @deprecated getClass_ is deprecated. Use getMailClass() instead
      */
     public function getClass_(): string
     {
         try
         {
-            return $this->getIComplexCodetextDTO()->class_;
+            return $this->getIComplexCodetextDTO()->mailClass;
+        }
+        catch (Exception $ex)
+        {
+            throw new BarcodeException($ex->getMessage(), __FILE__, __LINE__);
+        }
+    }
+
+    /**
+     * Identifies the class of the item.
+     *
+     * Valid Values:
+     * "1" - 1C (Retail)
+     * "2" - 2C (Retail)
+     * "3" - Economy (Retail)
+     * "5" - Deffered (Retail)
+     * "8" - Premium (Network Access)
+     * "9" - Standard (Network Access)
+     *
+     * @param string $value class of the item
+     * @deprecated setClass_ is deprecated. Use setMailClass() instead
+     */
+    public function setClass_(string $value): void
+    {
+        try
+        {
+            $this->getIComplexCodetextDTO()->mailClass = $value;
+        }
+        catch (Exception $ex)
+        {
+            throw new BarcodeException($ex->getMessage(), __FILE__, __LINE__);
+        }
+    }
+
+    /**
+     * Identifies the class of the item.
+     *
+     * Valid Values:
+     * "1" - 1C (Retail)
+     * "2" - 2C (Retail)
+     * "3" - Economy (Retail)
+     * "5" - Deffered (Retail)
+     * "8" - Premium (Network Access)
+     * "9" - Standard (Network Access)
+     *
+     * @return string class of the item
+     */
+    public function getMailClass(): string
+    {
+        try
+        {
+            return $this->getIComplexCodetextDTO()->mailClass;
         }
         catch (Exception $ex)
         {
@@ -201,11 +253,11 @@ final class Mailmark2DCodetext extends IComplexCodetext
      *
      * @param string $value class of the item
      */
-    public function setClass_(string $value): void
+    public function setMailClass(string $value): void
     {
         try
         {
-            $this->getIComplexCodetextDTO()->class_ = $value;
+            $this->getIComplexCodetextDTO()->mailClass = $value;
         }
         catch (Exception $ex)
         {

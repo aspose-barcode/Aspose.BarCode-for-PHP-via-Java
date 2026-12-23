@@ -81,10 +81,29 @@ final class MailmarkCodetext extends IComplexCodetext
      * "7" - Surface (Retail) (for potential future use)
      * "8" - Premium (Network Access)
      * "9" - Standard (Network Access)
+     * @deprecated getClass_ is deprecated. Use getMailClass() instead
      */
     public function getClass_(): string
     {
-        return $this->getIComplexCodetextDTO()->class_;
+        return $this->getMailClass();
+    }
+
+    /**
+     * "0" - Null or Test
+     * "1" - 1C (Retail)
+     * "2" - 2C (Retail)
+     * "3" - 3C (Retail)
+     * "4" - Premium (RetailPublishing Mail) (for potential future use)
+     * "5" - Deferred (Retail)
+     * "6" - Air (Retail) (for potential future use)
+     * "7" - Surface (Retail) (for potential future use)
+     * "8" - Premium (Network Access)
+     * "9" - Standard (Network Access)
+     * @deprecated setClass_ is deprecated. Use setMailClass() instead
+     */
+    public function setClass_(string $value)
+    {
+        $this->setMailClass($value);
     }
 
     /**
@@ -99,9 +118,26 @@ final class MailmarkCodetext extends IComplexCodetext
      * "8" - Premium (Network Access)
      * "9" - Standard (Network Access)
      */
-    public function setClass_(string $value)
+    public function getMailClass(): string
     {
-        $this->getIComplexCodetextDTO()->class_ = $value;
+        return $this->getIComplexCodetextDTO()->mailClass;
+    }
+
+    /**
+     * "0" - Null or Test
+     * "1" - 1C (Retail)
+     * "2" - 2C (Retail)
+     * "3" - 3C (Retail)
+     * "4" - Premium (RetailPublishing Mail) (for potential future use)
+     * "5" - Deferred (Retail)
+     * "6" - Air (Retail) (for potential future use)
+     * "7" - Surface (Retail) (for potential future use)
+     * "8" - Premium (Network Access)
+     * "9" - Standard (Network Access)
+     */
+    public function setMailClass(string $value)
+    {
+        $this->getIComplexCodetextDTO()->mailClass = $value;
     }
 
     /**

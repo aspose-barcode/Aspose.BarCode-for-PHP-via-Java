@@ -3,7 +3,7 @@
 namespace Aspose\Barcode\Generation;
 
 use Aspose\Barcode\Bridge\Code128ParametersDTO;
-use Aspose\Barcode\Exception;
+use Exception;
 use Aspose\Barcode\Internal\BarcodeException;
 use Aspose\Barcode\Internal\Communicator;
 use Aspose\Barcode\Internal\ThriftConnection;
@@ -62,44 +62,6 @@ class Code128Parameters implements Communicator
     public function setEncodeMode(int$value): void
     {
         $this->getCode128ParametersDto()->encodeMode = $value;
-    }
-
-    /**
-     * <p>
-     * Gets a Code128 encode mode.
-     * Default value: Code128EncodeMode.Auto
-     * </p>
-     * @deprecated This property is obsolete and will be removed in future releases. Instead, use the getEncodeMode().
-     */
-    public function getCode128EncodeMode(): int
-    {
-        try
-        {
-            return $this->getCode128ParametersDto()->encodeMode;
-        }
-        catch (Exception $ex)
-        {
-            throw new BarcodeException($ex->getMessage(), __FILE__, __LINE__);
-        }
-    }
-
-    /**
-     * <p>
-     * Sets a Code128 encode mode.
-     * Default value: Code128EncodeMode.Auto
-     * </p>
-     * @deprecated This property is obsolete and will be removed in future releases. Instead, use the setEncodeMode().
-     */
-    public function setCode128EncodeMode(int $value)
-    {
-        try
-        {
-            $this->getCode128ParametersDto()->encodeMode = $value;
-        }
-        catch (Exception $ex)
-        {
-            throw new BarcodeException($ex->getMessage(), __FILE__, __LINE__);
-        }
     }
 
     /**

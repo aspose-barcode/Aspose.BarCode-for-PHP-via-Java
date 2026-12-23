@@ -49,7 +49,7 @@ class IComplexCodetextDTO
             'type' => TType::I32,
         ),
         6 => array(
-            'var' => 'class_',
+            'var' => 'mailClass',
             'isRequired' => false,
             'type' => TType::STRING,
         ),
@@ -233,6 +233,26 @@ class IComplexCodetextDTO
             'type' => TType::STRUCT,
             'class' => '\Aspose\Barcode\Bridge\USADriveIdJurisdSubfileDTO',
         ),
+        41 => array(
+            'var' => 'gs1Elements',
+            'isRequired' => false,
+            'type' => TType::LST,
+            'etype' => TType::STRUCT,
+            'elem' => array(
+                'type' => TType::STRUCT,
+                'class' => '\Aspose\Barcode\Bridge\GS1ElementDTO',
+                ),
+        ),
+        42 => array(
+            'var' => 'uriStem',
+            'isRequired' => false,
+            'type' => TType::STRING,
+        ),
+        43 => array(
+            'var' => 'primaryApplicationIdentifier',
+            'isRequired' => false,
+            'type' => TType::STRING,
+        ),
     );
 
     /**
@@ -258,7 +278,7 @@ class IComplexCodetextDTO
     /**
      * @var string
      */
-    public $class_ = null;
+    public $mailClass = null;
     /**
      * @var string
      */
@@ -391,6 +411,18 @@ class IComplexCodetextDTO
      * @var \Aspose\Barcode\Bridge\USADriveIdJurisdSubfileDTO
      */
     public $jurisdictionSpecificSubfile = null;
+    /**
+     * @var \Aspose\Barcode\Bridge\GS1ElementDTO[]
+     */
+    public $gs1Elements = null;
+    /**
+     * @var string
+     */
+    public $uriStem = null;
+    /**
+     * @var string
+     */
+    public $primaryApplicationIdentifier = null;
 
     public function __construct($vals = null)
     {
@@ -410,8 +442,8 @@ class IComplexCodetextDTO
             if (isset($vals['dataLocation'])) {
                 $this->dataLocation = $vals['dataLocation'];
             }
-            if (isset($vals['class_'])) {
-                $this->class_ = $vals['class_'];
+            if (isset($vals['mailClass'])) {
+                $this->mailClass = $vals['mailClass'];
             }
             if (isset($vals['customerContent'])) {
                 $this->customerContent = $vals['customerContent'];
@@ -512,6 +544,15 @@ class IComplexCodetextDTO
             if (isset($vals['jurisdictionSpecificSubfile'])) {
                 $this->jurisdictionSpecificSubfile = $vals['jurisdictionSpecificSubfile'];
             }
+            if (isset($vals['gs1Elements'])) {
+                $this->gs1Elements = $vals['gs1Elements'];
+            }
+            if (isset($vals['uriStem'])) {
+                $this->uriStem = $vals['uriStem'];
+            }
+            if (isset($vals['primaryApplicationIdentifier'])) {
+                $this->primaryApplicationIdentifier = $vals['primaryApplicationIdentifier'];
+            }
         }
     }
 
@@ -573,7 +614,7 @@ class IComplexCodetextDTO
                     break;
                 case 6:
                     if ($ftype == TType::STRING) {
-                        $xfer += $input->readString($this->class_);
+                        $xfer += $input->readString($this->mailClass);
                     } else {
                         $xfer += $input->skip($ftype);
                     }
@@ -722,14 +763,14 @@ class IComplexCodetextDTO
                 case 28:
                     if ($ftype == TType::LST) {
                         $this->records = array();
-                        $_size56 = 0;
-                        $_etype59 = 0;
-                        $xfer += $input->readListBegin($_etype59, $_size56);
-                        for ($_i60 = 0; $_i60 < $_size56; ++$_i60) {
-                            $elem61 = null;
-                            $elem61 = new \Aspose\Barcode\Bridge\HIBCPASRecordDTO();
-                            $xfer += $elem61->read($input);
-                            $this->records []= $elem61;
+                        $_size74 = 0;
+                        $_etype77 = 0;
+                        $xfer += $input->readListBegin($_etype77, $_size74);
+                        for ($_i78 = 0; $_i78 < $_size74; ++$_i78) {
+                            $elem79 = null;
+                            $elem79 = new \Aspose\Barcode\Bridge\HIBCPASRecordDTO();
+                            $xfer += $elem79->read($input);
+                            $this->records []= $elem79;
                         }
                         $xfer += $input->readListEnd();
                     } else {
@@ -796,14 +837,14 @@ class IComplexCodetextDTO
                 case 37:
                     if ($ftype == TType::LST) {
                         $this->subfileDesignator = array();
-                        $_size62 = 0;
-                        $_etype65 = 0;
-                        $xfer += $input->readListBegin($_etype65, $_size62);
-                        for ($_i66 = 0; $_i66 < $_size62; ++$_i66) {
-                            $elem67 = null;
-                            $elem67 = new \Aspose\Barcode\Bridge\SubfilePropertiesDTO();
-                            $xfer += $elem67->read($input);
-                            $this->subfileDesignator []= $elem67;
+                        $_size80 = 0;
+                        $_etype83 = 0;
+                        $xfer += $input->readListBegin($_etype83, $_size80);
+                        for ($_i84 = 0; $_i84 < $_size80; ++$_i84) {
+                            $elem85 = null;
+                            $elem85 = new \Aspose\Barcode\Bridge\SubfilePropertiesDTO();
+                            $xfer += $elem85->read($input);
+                            $this->subfileDesignator []= $elem85;
                         }
                         $xfer += $input->readListEnd();
                     } else {
@@ -830,6 +871,37 @@ class IComplexCodetextDTO
                     if ($ftype == TType::STRUCT) {
                         $this->jurisdictionSpecificSubfile = new \Aspose\Barcode\Bridge\USADriveIdJurisdSubfileDTO();
                         $xfer += $this->jurisdictionSpecificSubfile->read($input);
+                    } else {
+                        $xfer += $input->skip($ftype);
+                    }
+                    break;
+                case 41:
+                    if ($ftype == TType::LST) {
+                        $this->gs1Elements = array();
+                        $_size86 = 0;
+                        $_etype89 = 0;
+                        $xfer += $input->readListBegin($_etype89, $_size86);
+                        for ($_i90 = 0; $_i90 < $_size86; ++$_i90) {
+                            $elem91 = null;
+                            $elem91 = new \Aspose\Barcode\Bridge\GS1ElementDTO();
+                            $xfer += $elem91->read($input);
+                            $this->gs1Elements []= $elem91;
+                        }
+                        $xfer += $input->readListEnd();
+                    } else {
+                        $xfer += $input->skip($ftype);
+                    }
+                    break;
+                case 42:
+                    if ($ftype == TType::STRING) {
+                        $xfer += $input->readString($this->uriStem);
+                    } else {
+                        $xfer += $input->skip($ftype);
+                    }
+                    break;
+                case 43:
+                    if ($ftype == TType::STRING) {
+                        $xfer += $input->readString($this->primaryApplicationIdentifier);
                     } else {
                         $xfer += $input->skip($ftype);
                     }
@@ -879,9 +951,9 @@ class IComplexCodetextDTO
             $xfer += $output->writeI32($this->dataLocation);
             $xfer += $output->writeFieldEnd();
         }
-        if ($this->class_ !== null) {
-            $xfer += $output->writeFieldBegin('class_', TType::STRING, 6);
-            $xfer += $output->writeString($this->class_);
+        if ($this->mailClass !== null) {
+            $xfer += $output->writeFieldBegin('mailClass', TType::STRING, 6);
+            $xfer += $output->writeString($this->mailClass);
             $xfer += $output->writeFieldEnd();
         }
         if ($this->customerContent !== null) {
@@ -993,8 +1065,8 @@ class IComplexCodetextDTO
             }
             $xfer += $output->writeFieldBegin('records', TType::LST, 28);
             $output->writeListBegin(TType::STRUCT, count($this->records));
-            foreach ($this->records as $iter68) {
-                $xfer += $iter68->write($output);
+            foreach ($this->records as $iter92) {
+                $xfer += $iter92->write($output);
             }
             $output->writeListEnd();
             $xfer += $output->writeFieldEnd();
@@ -1048,8 +1120,8 @@ class IComplexCodetextDTO
             }
             $xfer += $output->writeFieldBegin('subfileDesignator', TType::LST, 37);
             $output->writeListBegin(TType::STRUCT, count($this->subfileDesignator));
-            foreach ($this->subfileDesignator as $iter69) {
-                $xfer += $iter69->write($output);
+            foreach ($this->subfileDesignator as $iter93) {
+                $xfer += $iter93->write($output);
             }
             $output->writeListEnd();
             $xfer += $output->writeFieldEnd();
@@ -1076,6 +1148,28 @@ class IComplexCodetextDTO
             }
             $xfer += $output->writeFieldBegin('jurisdictionSpecificSubfile', TType::STRUCT, 40);
             $xfer += $this->jurisdictionSpecificSubfile->write($output);
+            $xfer += $output->writeFieldEnd();
+        }
+        if ($this->gs1Elements !== null) {
+            if (!is_array($this->gs1Elements)) {
+                throw new TProtocolException('Bad type in structure.', TProtocolException::INVALID_DATA);
+            }
+            $xfer += $output->writeFieldBegin('gs1Elements', TType::LST, 41);
+            $output->writeListBegin(TType::STRUCT, count($this->gs1Elements));
+            foreach ($this->gs1Elements as $iter94) {
+                $xfer += $iter94->write($output);
+            }
+            $output->writeListEnd();
+            $xfer += $output->writeFieldEnd();
+        }
+        if ($this->uriStem !== null) {
+            $xfer += $output->writeFieldBegin('uriStem', TType::STRING, 42);
+            $xfer += $output->writeString($this->uriStem);
+            $xfer += $output->writeFieldEnd();
+        }
+        if ($this->primaryApplicationIdentifier !== null) {
+            $xfer += $output->writeFieldBegin('primaryApplicationIdentifier', TType::STRING, 43);
+            $xfer += $output->writeString($this->primaryApplicationIdentifier);
             $xfer += $output->writeFieldEnd();
         }
         $xfer += $output->writeFieldStop();

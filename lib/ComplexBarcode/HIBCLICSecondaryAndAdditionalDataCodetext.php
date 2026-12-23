@@ -7,9 +7,7 @@ use Aspose\Barcode\Internal\ThriftConnection;
 
 /**
  * Class for encoding and decoding the text embedded in the HIBC LIC code which stores seconday data.
- * @example
  * This sample shows how to encode and decode HIBC LIC using HIBCLICSecondaryAndAdditionalDataCodetext.
- *
  * @code
  * $complexCodetext = new HIBCLICSecondaryAndAdditionalDataCodetext();
  * $complexCodetext->setBarcodeType(EncodeTypes::HIBCQRLIC);
@@ -32,8 +30,7 @@ use Aspose\Barcode\Internal\ThriftConnection;
  * print("Lot number: " . $result->getData()->getLotNumber());
  * print("Serial number: " . $result->getData()->getSerialNumber());
  * print("Date of manufacture: " . $result->getData()->getDateOfManufacture());
- * </code>
- * </example>
+ * @endcode
  */
 class HIBCLICSecondaryAndAdditionalDataCodetext extends HIBCLICComplexCodetext
 {

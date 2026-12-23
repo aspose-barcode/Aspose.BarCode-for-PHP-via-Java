@@ -8,6 +8,7 @@ var classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext =
     [ "\u202AgetFormat", "d8/dea/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext.html#aea9d45aa752d411a82cb1f3143907b90", null ],
     [ "\u202AgetIComplexCodetextDTO", "d8/dea/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext.html#adc9e682f0468cd095c558e5eae041b2e", null ],
     [ "\u202AgetItemID", "d8/dea/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext.html#ae893015caa27e2bfaccdda567468330f", null ],
+    [ "\u202AgetMailClass", "d8/dea/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext.html#a143625b78ed600b088805ddcc326a73f", null ],
     [ "\u202AgetSupplyChainID", "d8/dea/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext.html#a573c0abc9c536d01aa39950c4c5665c2", null ],
     [ "\u202AgetVersionID", "d8/dea/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext.html#a4de20eaa8589e9444c3c9578d1edf3fb", null ],
     [ "\u202AinitFieldsFromDto", "d8/dea/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext.html#a54e092a9988f33ee9c785839a1328df3", null ],
@@ -19,6 +20,7 @@ var classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext =
     [ "\u202AsetFormat", "d8/dea/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext.html#a5c45df84a1ba6b699bc8e6d99dc06b4d", null ],
     [ "\u202AsetIComplexCodetextDTO", "d8/dea/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext.html#a56b4b0fd71e66f6e751c0eb0157f68cf", null ],
     [ "\u202AsetItemID", "d8/dea/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext.html#af84464ff064c8994f50c55e7ac3b48ec", null ],
+    [ "\u202AsetMailClass", "d8/dea/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext.html#a388e64040ba8cca1f3a4ff59350799f0", null ],
     [ "\u202AsetSupplyChainID", "d8/dea/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext.html#a55699ac400f35c73b34de949f0c9f4fd", null ],
     [ "\u202AsetVersionID", "d8/dea/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MailmarkCodetext.html#a13ee688a1c9956458c540af662e9173b", null ]
 ];

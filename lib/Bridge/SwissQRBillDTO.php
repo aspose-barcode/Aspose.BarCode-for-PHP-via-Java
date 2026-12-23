@@ -244,14 +244,14 @@ class SwissQRBillDTO
                 case 10:
                     if ($ftype == TType::LST) {
                         $this->alternativeSchemes = array();
-                        $_size49 = 0;
-                        $_etype52 = 0;
-                        $xfer += $input->readListBegin($_etype52, $_size49);
-                        for ($_i53 = 0; $_i53 < $_size49; ++$_i53) {
-                            $elem54 = null;
-                            $elem54 = new \Aspose\Barcode\Bridge\AlternativeSchemeDTO();
-                            $xfer += $elem54->read($input);
-                            $this->alternativeSchemes []= $elem54;
+                        $_size67 = 0;
+                        $_etype70 = 0;
+                        $xfer += $input->readListBegin($_etype70, $_size67);
+                        for ($_i71 = 0; $_i71 < $_size67; ++$_i71) {
+                            $elem72 = null;
+                            $elem72 = new \Aspose\Barcode\Bridge\AlternativeSchemeDTO();
+                            $xfer += $elem72->read($input);
+                            $this->alternativeSchemes []= $elem72;
                         }
                         $xfer += $input->readListEnd();
                     } else {
@@ -329,8 +329,8 @@ class SwissQRBillDTO
             }
             $xfer += $output->writeFieldBegin('alternativeSchemes', TType::LST, 10);
             $output->writeListBegin(TType::STRUCT, count($this->alternativeSchemes));
-            foreach ($this->alternativeSchemes as $iter55) {
-                $xfer += $iter55->write($output);
+            foreach ($this->alternativeSchemes as $iter73) {
+                $xfer += $iter73->write($output);
             }
             $output->writeListEnd();
             $xfer += $output->writeFieldEnd();

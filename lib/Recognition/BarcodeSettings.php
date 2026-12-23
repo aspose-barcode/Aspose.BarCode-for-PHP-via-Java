@@ -186,6 +186,85 @@ class BarcodeSettings implements Communicator
         $this->getBarcodeSettingsDto()->stripFNC = $value;
     }
 
+
+
+    /**
+     * Returns only barcode types explicitly specified for recognition.
+     * When enabled, recognized barcodes of other compatible or equivalent types are filtered out.
+     * Default value is false.
+     *
+     * <p>Example:</p>
+     * <pre>
+     * // generate EAN13 barcode
+     * $generator = new BarcodeGenerator(EncodeTypes::EAN_13, "2383823482894");
+     * $generator->save("c:\\test.png");
+     *
+     * // recognize only UPCA barcodes (no results, because source is EAN13)
+     * $reader = new BarCodeReader("c:\\test.png", null, DecodeType::UPCA);
+     * $reader->getBarcodeSettings()->setOnlyRequestedTypes(true);
+     *
+     * foreach ($reader->readBarCodes() as $result)
+     * {
+     *     echo "BarCode CodeText: " . $result->getCodeText() . PHP_EOL;
+     * }
+     *
+     * // recognize compatible types: EAN13, UPCA, ISSN, ISMN, ISBN
+     * // (EAN13 will be returned as UPCA-equivalent)
+     * $reader2 = new BarCodeReader("c:\\test.png", null, DecodeType::UPCA);
+     * $reader2->getBarcodeSettings()->setOnlyRequestedTypes(false);
+     *
+     * foreach ($reader2->readBarCodes() as $result)
+     * {
+     *     echo "BarCode CodeText: " . $result->getCodeText() . PHP_EOL;
+     * }
+     * </pre>
+     *
+     * @return true if only explicitly requested barcode types are returned; otherwise false
+     */
+    public function isOnlyRequestedTypes()
+    {
+        return $this->getBarcodeSettingsDto()->onlyRequestedTypes;
+    }
+
+    /**
+     * Returns only barcode types explicitly specified for recognition.
+     * When enabled, recognized barcodes of other compatible or equivalent types are filtered out.
+     * Default value is false.
+     *
+     * <p>Example:</p>
+     * <pre>
+     *  // generate EAN13 barcode
+     *  $generator = new BarcodeGenerator(EncodeTypes::EAN_13, "2383823482894");
+     *  $generator->save("c:\\test.png");
+     *
+     *  // recognize only UPCA barcodes (no results, because source is EAN13)
+     *  $reader = new BarCodeReader("c:\\test.png", null, DecodeType::UPCA);
+     *  $reader->getBarcodeSettings()->setOnlyRequestedTypes(true);
+     *
+     *  foreach ($reader->readBarCodes() as $result)
+     *  {
+     *      echo "BarCode CodeText: " . $result->getCodeText() . PHP_EOL;
+     *  }
+     *
+     *  // recognize compatible types: EAN13, UPCA, ISSN, ISMN, ISBN
+     *  // (EAN13 will be returned as UPCA-equivalent)
+     *  $reader2 = new BarCodeReader("c:\\test.png", null, DecodeType::UPCA);
+     *  $reader2->getBarcodeSettings()->setOnlyRequestedTypes(false);
+     *
+     *  foreach ($reader2->readBarCodes() as $result)
+     *  {
+     *      echo "BarCode CodeText: " . $result->getCodeText() . PHP_EOL;
+     *  }
+     * </pre>
+     *
+     * @return true if only explicitly requested barcode types are returned; otherwise false
+     */
+    public function setOnlyRequestedTypes(bool $value) : void
+    {
+        $this->getBarcodeSettingsDto()->onlyRequestedTypes = $value;
+    }
+
+
     /**
      * The flag which force engine to detect codetext encoding for Unicode codesets. Default value is true.
      *
@@ -214,9 +293,50 @@ class BarcodeSettings implements Communicator
         return $this->getBarcodeSettingsDto()->detectEncoding;
     }
 
+
+
+    /**
+     * The flag which force engine to detect codetext encoding for Unicode codesets. Default value is true.
+     *
+     * @code
+     *
+     * $generator = new BarcodeGenerator(EncodeTypes::QR, "Слово"))
+     * $im = $generator->generateBarcodeImage(BarcodeImageFormat::PNG);
+     *
+     * //detects encoding for Unicode codesets is enabled
+     * $reader = new BarCodeReader($im, DecodeType::QR);
+     * $reader->getBarcodeSettings()->setDetectEncoding(true);
+     * foreach($reader->readBarCodes() as $result)
+     *     echo ("BarCode CodeText: ".$result->getCodeText());
+     *
+     * //detect encoding is disabled
+     * $reader = new BarCodeReader($im, DecodeType::QR);
+     * $reader->getBarcodeSettings()->setDetectEncoding(false);
+     * foreach($reader->readBarCodes() as $result)
+     *     echo ("BarCode CodeText: ".$result->getCodeText());
+     * @endcode
+     *
+     * @return bool The flag which force engine to detect codetext encoding for Unicode codesets
+     */
     public function setDetectEncoding(bool $value): void
     {
         $this->getBarcodeSettingsDto()->detectEncoding = $value;
+    }
+
+    /**
+     * Gets a value indicating whether ISO symbol quality calculation is enabled.
+     */
+    public function getCalculateSymbolQuality(): bool
+    {
+        return $this->getBarcodeSettingsDto()->calculateSymbolQuality;
+    }
+
+    /**
+     * Enables or disables ISO symbol quality calculation.
+     */
+    public function setCalculateSymbolQuality(bool $value): void
+    {
+        $this->getBarcodeSettingsDto()->calculateSymbolQuality = $value;
     }
 
     /**

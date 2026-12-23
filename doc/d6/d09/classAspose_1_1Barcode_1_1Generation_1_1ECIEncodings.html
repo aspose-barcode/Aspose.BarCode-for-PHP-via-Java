@@ -27,7 +27,7 @@
   <td id="projectlogo"><img alt="Logo" src="../../logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">&#x202A;Aspose.Barcode for PHP via Java
-   &#160;<span id="projectnumber">25.12</span>
+   &#160;<span id="projectnumber">26.12</span>
    </div>
    <div id="projectbrief">&#x202A;Aspose.Barcode for PHP via Java Generation and Recognition API docs</div>
   </td>
@@ -164,12 +164,11 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a92184105fd12bd5c9d485f674e82e6dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p class="DocNodeLTR">Extended Channel Interpretation Identifiers. It is used to tell the barcode reader details about the used references for encoding the data in the symbol.</p>
-<p class="DocNodeLTR">Example how to use ECI encoding </p><div class="fragment"><div class="line">$generator = <span class="keyword">new</span> BarcodeGenerator(<a class="code" href="../../de/d2a/classAspose_1_1Barcode_1_1Generation_1_1EncodeTypes.html#ae1ad2abab4d086b70eddb0af71c0e891">EncodeTypes::QR</a>);</div>
-<div class="line">$generator-&gt;setCodeText(<span class="stringliteral">&quot;12345TEXT&quot;</span>);</div>
-<div class="line">$generator-&gt;getParameters()-&gt;getBarcode()-&gt;getQR()-&gt;setQrEncodeMode(<a class="code" href="../../dc/dd9/classAspose_1_1Barcode_1_1Generation_1_1QREncodeMode.html#a9781f5f4c78d195e13b1094ab24b65d2">QREncodeMode::ECI_ENCODING</a>);</div>
-<div class="line">$generator-&gt;getParameters()-&gt;getBarcode()-&gt;getQR()-&gt;setQrECIEncoding(ECIEncodings::UTF_8);</div>
-<div class="line">$generator-&gt;save(<span class="stringliteral">&quot;test.png&quot;</span>, <span class="stringliteral">&quot;PNG&quot;</span>);</div>
+<div class="textblock"><p class="DocNodeLTR">Extended Channel Interpretation (ECI) assignments. </p><div class="fragment"><div class="line">$generator = <span class="keyword">new</span> BarcodeGenerator(<a class="code" href="../../de/d2a/classAspose_1_1Barcode_1_1Generation_1_1EncodeTypes.html#ae1ad2abab4d086b70eddb0af71c0e891">EncodeTypes::QR</a>, <span class="stringliteral">&quot;12345TEXT&quot;</span>);</div>
+<div class="line">$qr = $generator-&gt;getParameters()-&gt;getBarcode()-&gt;getQR();</div>
+<div class="line">$qr-&gt;setEncodeMode(<a class="code" href="../../dc/dd9/classAspose_1_1Barcode_1_1Generation_1_1QREncodeMode.html#a4a7a5afafd76a919bf268a75d2b4c4f8">QREncodeMode::ECI</a>);</div>
+<div class="line">$qr-&gt;setECIEncoding(<a class="code" href="../../d6/d09/classAspose_1_1Barcode_1_1Generation_1_1ECIEncodings.html#a72bd409626bced69d05c48ba59a0f00a">ECIEncodings::UTF8</a>);</div>
+<div class="line">$image = $generator-&gt;generateBarCodeImage(<a class="code" href="../../da/d79/classAspose_1_1Barcode_1_1Generation_1_1BarCodeImageFormat.html#aa9223f103295ba918e6f9286fd8460f1">BarCodeImageFormat::PNG</a>);</div>
 </div><!-- fragment --> </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="aba08b717d8f1cb56bb8ad85e7d5d9f6a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aba08b717d8f1cb56bb8ad85e7d5d9f6a">&#9670;&nbsp;</a></span>Big5</h2>

@@ -28,6 +28,9 @@ class ThriftConnection
 
     function closeConnection()
     {
-        $this->transport->close();
+        if ($this->transport !== null && $this->transport->isOpen())
+        {
+            $this->transport->close();
+        }
     }
 }

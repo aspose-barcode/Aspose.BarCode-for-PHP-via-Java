@@ -3,7 +3,7 @@
 namespace Aspose\Barcode\Generation;
 
 use Aspose\Barcode\Bridge\BarcodeParametersDTO;
-use Aspose\Barcode\Exception;
+use Exception;
 use Aspose\Barcode\Internal\BarcodeException;
 use Aspose\Barcode\Internal\Communicator;
 
@@ -32,6 +32,7 @@ class BarcodeParameters implements Communicator
     private $codablock;
     private $dataBar;
     private $gs1CompositeBar;
+    private $gs1;
     private $dataMatrix;
     private $code16K;
     private $itf;
@@ -72,6 +73,7 @@ class BarcodeParameters implements Communicator
             $this->codablock = new CodablockParameters($this->getBarcodeParametersDto()->codablock);
             $this->dataBar = new DataBarParameters($this->getBarcodeParametersDto()->dataBar);
             $this->gs1CompositeBar = new GS1CompositeBarParameters($this->getBarcodeParametersDto()->gs1CompositeBar);
+            $this->gs1 = new GS1Parameters($this->getBarcodeParametersDto()->gs1);
             $this->dataMatrix = new DataMatrixParameters($this->getBarcodeParametersDto()->dataMatrix);
             $this->code16K = new Code16KParameters($this->getBarcodeParametersDto()->code16K);
             $this->itf = new ITFParameters($this->getBarcodeParametersDto()->itf);
@@ -352,40 +354,6 @@ class BarcodeParameters implements Communicator
         try
         {
             $this->getBarcodeParametersDto()->isChecksumEnabled = $value;
-        }
-        catch (Exception $ex)
-        {
-            throw new BarcodeException($ex->getMessage(), __FILE__, __LINE__);
-        }
-    }
-
-    /**
-     * Indicates whether explains the character "\" as an escape character in CodeText property. Used for Pdf417, DataMatrix, Code128 only
-     * If the EnableEscape is true, "\" will be explained as a special escape character. Otherwise, "\" acts as normal characters.
-     * Aspose.BarCode supports inputing decimal ascii code and mnemonic for ASCII control-code characters. For example, \013 and \\CR stands for CR.
-     */
-    public function getEnableEscape(): bool
-    {
-        try
-        {
-            return $this->getBarcodeParametersDto()->enableEscape;
-        }
-        catch (Exception $ex)
-        {
-            throw new BarcodeException($ex->getMessage(), __FILE__, __LINE__);
-        }
-    }
-
-    /**
-     * Indicates whether explains the character "\" as an escape character in CodeText property. Used for Pdf417, DataMatrix, Code128 only
-     * If the EnableEscape is true, "\" will be explained as a special escape character. Otherwise, "\" acts as normal characters.
-     *<hr>Aspose.BarCode supports inputing decimal ascii code and mnemonic for ASCII control-code characters. For example, \013 and \\CR stands for CR.</hr>
-     */
-    public function setEnableEscape(bool $value): void
-    {
-        try
-        {
-            $this->getBarcodeParametersDto()->enableEscape = $value;
         }
         catch (Exception $ex)
         {
@@ -785,4 +753,13 @@ class BarcodeParameters implements Communicator
     {
         return $this->hanXin;
     }
+
+    /**
+     * Access GS1 content/syntax validation for barcode generation.
+     */
+    public function getGS1(): GS1Parameters
+    {
+        return $this->gs1;
+    }
+
 }

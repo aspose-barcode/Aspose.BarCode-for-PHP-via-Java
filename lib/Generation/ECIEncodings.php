@@ -3,16 +3,13 @@
 namespace Aspose\Barcode\Generation;
 
 /**
- * Extended Channel Interpretation Identifiers. It is used to tell the barcode reader details
- * about the used references for encoding the data in the symbol.
- *
- * Example how to use ECI encoding
+ * Extended Channel Interpretation (ECI) assignments.
  * @code
- *     $generator = new BarcodeGenerator(EncodeTypes::QR);
- *     $generator->setCodeText("12345TEXT");
- *     $generator->getParameters()->getBarcode()->getQR()->setQrEncodeMode(QREncodeMode::ECI_ENCODING);
- *     $generator->getParameters()->getBarcode()->getQR()->setQrECIEncoding(ECIEncodings::UTF_8);
- *     $generator->save("test.png", "PNG");
+ * $generator = new BarcodeGenerator(EncodeTypes::QR, "12345TEXT");
+ * $qr = $generator->getParameters()->getBarcode()->getQR();
+ * $qr->setEncodeMode(QREncodeMode::ECI);
+ * $qr->setECIEncoding(ECIEncodings::UTF8);
+ * $image = $generator->generateBarCodeImage(BarCodeImageFormat::PNG);
  * @endcode
  */
 class ECIEncodings

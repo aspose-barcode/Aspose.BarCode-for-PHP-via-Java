@@ -100,14 +100,14 @@ class Code128ExtendedParametersDTO
                 case 2:
                     if ($ftype == TType::LST) {
                         $this->code128DataPortions = array();
-                        $_size28 = 0;
-                        $_etype31 = 0;
-                        $xfer += $input->readListBegin($_etype31, $_size28);
-                        for ($_i32 = 0; $_i32 < $_size28; ++$_i32) {
-                            $elem33 = null;
-                            $elem33 = new \Aspose\Barcode\Bridge\Code128DataPortionDTO();
-                            $xfer += $elem33->read($input);
-                            $this->code128DataPortions []= $elem33;
+                        $_size46 = 0;
+                        $_etype49 = 0;
+                        $xfer += $input->readListBegin($_etype49, $_size46);
+                        for ($_i50 = 0; $_i50 < $_size46; ++$_i50) {
+                            $elem51 = null;
+                            $elem51 = new \Aspose\Barcode\Bridge\Code128DataPortionDTO();
+                            $xfer += $elem51->read($input);
+                            $this->code128DataPortions []= $elem51;
                         }
                         $xfer += $input->readListEnd();
                     } else {
@@ -146,8 +146,8 @@ class Code128ExtendedParametersDTO
             }
             $xfer += $output->writeFieldBegin('code128DataPortions', TType::LST, 2);
             $output->writeListBegin(TType::STRUCT, count($this->code128DataPortions));
-            foreach ($this->code128DataPortions as $iter34) {
-                $xfer += $iter34->write($output);
+            foreach ($this->code128DataPortions as $iter52) {
+                $xfer += $iter52->write($output);
             }
             $output->writeListEnd();
             $xfer += $output->writeFieldEnd();

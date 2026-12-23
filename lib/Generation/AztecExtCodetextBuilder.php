@@ -25,6 +25,8 @@ use Aspose\Barcode\Internal\BarcodeException;
  * $generator = new BarcodeGenerator(EncodeTypes::AZTEC, $codetext);
  * $generator->getParameters()->getBarcode()->getCodeTextParameters()->setwoDDisplayText("My Text");
  * $generator->save("test.bmp", BarcodeImageFormat::BMP);
+ * @endcode
+ * </pre></pre></blockquote>
  */
 class AztecExtCodetextBuilder extends ExtCodetextBuilder
 {

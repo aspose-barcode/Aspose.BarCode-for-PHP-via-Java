@@ -10,6 +10,9 @@ use Aspose\Barcode\Internal\ThriftConnection;
 */
 class USADriveIdCodetext extends IComplexCodetext
 {
+    private $auto_MandatoryElements;
+    private $auto_OptionalElements;
+    private $auto_JurisdictionSpecificSubfile;
 
     public function __construct()
     {

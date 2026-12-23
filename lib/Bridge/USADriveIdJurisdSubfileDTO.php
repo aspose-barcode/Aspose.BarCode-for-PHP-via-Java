@@ -69,14 +69,14 @@ class USADriveIdJurisdSubfileDTO
                 case 1:
                     if ($ftype == TType::LST) {
                         $this->dataElements = array();
-                        $_size77 = 0;
-                        $_etype80 = 0;
-                        $xfer += $input->readListBegin($_etype80, $_size77);
-                        for ($_i81 = 0; $_i81 < $_size77; ++$_i81) {
-                            $elem82 = null;
-                            $elem82 = new \Aspose\Barcode\Bridge\DataElementDTO();
-                            $xfer += $elem82->read($input);
-                            $this->dataElements []= $elem82;
+                        $_size102 = 0;
+                        $_etype105 = 0;
+                        $xfer += $input->readListBegin($_etype105, $_size102);
+                        for ($_i106 = 0; $_i106 < $_size102; ++$_i106) {
+                            $elem107 = null;
+                            $elem107 = new \Aspose\Barcode\Bridge\DataElementDTO();
+                            $xfer += $elem107->read($input);
+                            $this->dataElements []= $elem107;
                         }
                         $xfer += $input->readListEnd();
                     } else {
@@ -103,8 +103,8 @@ class USADriveIdJurisdSubfileDTO
             }
             $xfer += $output->writeFieldBegin('dataElements', TType::LST, 1);
             $output->writeListBegin(TType::STRUCT, count($this->dataElements));
-            foreach ($this->dataElements as $iter83) {
-                $xfer += $iter83->write($output);
+            foreach ($this->dataElements as $iter108) {
+                $xfer += $iter108->write($output);
             }
             $output->writeListEnd();
             $xfer += $output->writeFieldEnd();

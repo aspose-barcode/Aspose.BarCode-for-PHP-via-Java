@@ -24,9 +24,12 @@ var hierarchy =
       [ "\u202AAspose\\Barcode\\ComplexBarcode\\DataElement", "d5/d3b/classAspose_1_1Barcode_1_1ComplexBarcode_1_1DataElement.html", null ],
       [ "\u202AAspose\\Barcode\\ComplexBarcode\\HIBCPASRecord", "d1/d06/classAspose_1_1Barcode_1_1ComplexBarcode_1_1HIBCPASRecord.html", null ],
       [ "\u202AAspose\\Barcode\\ComplexBarcode\\IComplexCodetext", "d7/d73/classAspose_1_1Barcode_1_1ComplexBarcode_1_1IComplexCodetext.html", [
+        [ "\u202AAspose\\Barcode\\ComplexBarcode\\GS1Codetext", "de/d01/classAspose_1_1Barcode_1_1ComplexBarcode_1_1GS1Codetext.html", null ],
+        [ "\u202AAspose\\Barcode\\ComplexBarcode\\GS1DigitalLink", "d0/db5/classAspose_1_1Barcode_1_1ComplexBarcode_1_1GS1DigitalLink.html", null ],
         [ "\u202AAspose\\Barcode\\ComplexBarcode\\HIBCLICComplexCodetext", "de/d88/classAspose_1_1Barcode_1_1ComplexBarcode_1_1HIBCLICComplexCodetext.html", [
           [ "\u202AAspose\\Barcode\\ComplexBarcode\\HIBCLICCombinedCodetext", "db/d94/classAspose_1_1Barcode_1_1ComplexBarcode_1_1HIBCLICCombinedCodetext.html", null ],
-          [ "\u202AAspose\\Barcode\\ComplexBarcode\\HIBCLICPrimaryDataCodetext", "dc/d18/classAspose_1_1Barcode_1_1ComplexBarcode_1_1HIBCLICPrimaryDataCodetext.html", null ]
+          [ "\u202AAspose\\Barcode\\ComplexBarcode\\HIBCLICPrimaryDataCodetext", "dc/d18/classAspose_1_1Barcode_1_1ComplexBarcode_1_1HIBCLICPrimaryDataCodetext.html", null ],
+          [ "\u202AAspose\\Barcode\\ComplexBarcode\\HIBCLICSecondaryAndAdditionalDataCodetext", "da/df1/classAspose_1_1Barcode_1_1ComplexBarcode_1_1HIBCLICSecondaryAndAdditionalDataCodetext.html", null ]
         ] ],
         [ "\u202AAspose\\Barcode\\ComplexBarcode\\HIBCPASCodetext", "d8/d09/classAspose_1_1Barcode_1_1ComplexBarcode_1_1HIBCPASCodetext.html", null ],
         [ "\u202AAspose\\Barcode\\ComplexBarcode\\Mailmark2DCodetext", "de/dbe/classAspose_1_1Barcode_1_1ComplexBarcode_1_1Mailmark2DCodetext.html", null ],
@@ -43,7 +46,7 @@ var hierarchy =
       ] ],
       [ "\u202AAspose\\Barcode\\ComplexBarcode\\MandatoryFields", "d0/d26/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MandatoryFields.html", null ],
       [ "\u202AAspose\\Barcode\\ComplexBarcode\\MaxiCodeSecondMessage", "d5/dc8/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MaxiCodeSecondMessage.html", [
-        [ "\u202AAspose\\Barcode\\ComplexBarcode\\MaxiCodeStandartSecondMessage", "d0/de7/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MaxiCodeStandartSecondMessage.html", null ],
+        [ "\u202AAspose\\Barcode\\ComplexBarcode\\MaxiCodeStandardSecondMessage", "d1/d1e/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MaxiCodeStandardSecondMessage.html", null ],
         [ "\u202AAspose\\Barcode\\ComplexBarcode\\MaxiCodeStructuredSecondMessage", "dd/da3/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MaxiCodeStructuredSecondMessage.html", null ]
       ] ],
       [ "\u202AAspose\\Barcode\\ComplexBarcode\\OptionalFields", "df/dd3/classAspose_1_1Barcode_1_1ComplexBarcode_1_1OptionalFields.html", null ],
@@ -70,6 +73,7 @@ var hierarchy =
       [ "\u202AAspose\\Barcode\\Generation\\DotCodeParameters", "de/d16/classAspose_1_1Barcode_1_1Generation_1_1DotCodeParameters.html", null ],
       [ "\u202AAspose\\Barcode\\Generation\\FontUnit", "d0/de0/classAspose_1_1Barcode_1_1Generation_1_1FontUnit.html", null ],
       [ "\u202AAspose\\Barcode\\Generation\\GS1CompositeBarParameters", "d9/d81/classAspose_1_1Barcode_1_1Generation_1_1GS1CompositeBarParameters.html", null ],
+      [ "\u202AAspose\\Barcode\\Generation\\GS1Parameters", "dd/d79/classAspose_1_1Barcode_1_1Generation_1_1GS1Parameters.html", null ],
       [ "\u202AAspose\\Barcode\\Generation\\HanXinParameters", "d9/dc9/classAspose_1_1Barcode_1_1Generation_1_1HanXinParameters.html", null ],
       [ "\u202AAspose\\Barcode\\Generation\\ITFParameters", "d9/d07/classAspose_1_1Barcode_1_1Generation_1_1ITFParameters.html", null ],
       [ "\u202AAspose\\Barcode\\Generation\\ImageParameters", "d0/d37/classAspose_1_1Barcode_1_1Generation_1_1ImageParameters.html", null ],
@@ -100,6 +104,9 @@ var hierarchy =
       [ "\u202AAspose\\Barcode\\Recognition\\DataMatrixExtendedParameters", "d9/dd8/classAspose_1_1Barcode_1_1Recognition_1_1DataMatrixExtendedParameters.html", null ],
       [ "\u202AAspose\\Barcode\\Recognition\\DotCodeExtendedParameters", "d8/df6/classAspose_1_1Barcode_1_1Recognition_1_1DotCodeExtendedParameters.html", null ],
       [ "\u202AAspose\\Barcode\\Recognition\\GS1CompositeBarExtendedParameters", "d8/de6/classAspose_1_1Barcode_1_1Recognition_1_1GS1CompositeBarExtendedParameters.html", null ],
+      [ "\u202AAspose\\Barcode\\Recognition\\Iso15415Quality", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html", null ],
+      [ "\u202AAspose\\Barcode\\Recognition\\Iso15416Quality", "d9/d3e/classAspose_1_1Barcode_1_1Recognition_1_1Iso15416Quality.html", null ],
+      [ "\u202AAspose\\Barcode\\Recognition\\IsoSymbolQuality", "d2/dbf/classAspose_1_1Barcode_1_1Recognition_1_1IsoSymbolQuality.html", null ],
       [ "\u202AAspose\\Barcode\\Recognition\\MaxiCodeExtendedParameters", "d3/d92/classAspose_1_1Barcode_1_1Recognition_1_1MaxiCodeExtendedParameters.html", null ],
       [ "\u202AAspose\\Barcode\\Recognition\\OneDExtendedParameters", "de/d0b/classAspose_1_1Barcode_1_1Recognition_1_1OneDExtendedParameters.html", null ],
       [ "\u202AAspose\\Barcode\\Recognition\\Pdf417ExtendedParameters", "d2/d72/classAspose_1_1Barcode_1_1Recognition_1_1Pdf417ExtendedParameters.html", null ],
@@ -122,6 +129,7 @@ var hierarchy =
     [ "\u202AAspose\\Barcode\\Generation\\EncodeTypes", "de/d2a/classAspose_1_1Barcode_1_1Generation_1_1EncodeTypes.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\ExtCodeItemType", "d0/dbb/classAspose_1_1Barcode_1_1Generation_1_1ExtCodeItemType.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\ExtCodetextBuilder", "d0/d06/classAspose_1_1Barcode_1_1Generation_1_1ExtCodetextBuilder.html", [
+      [ "\u202AAspose\\Barcode\\Generation\\AztecExtCodetextBuilder", "dd/dd6/classAspose_1_1Barcode_1_1Generation_1_1AztecExtCodetextBuilder.html", null ],
       [ "\u202AAspose\\Barcode\\Generation\\DataMatrixExtCodetextBuilder", "df/d08/classAspose_1_1Barcode_1_1Generation_1_1DataMatrixExtCodetextBuilder.html", null ],
       [ "\u202AAspose\\Barcode\\Generation\\DotCodeExtCodetextBuilder", "de/d0f/classAspose_1_1Barcode_1_1Generation_1_1DotCodeExtCodetextBuilder.html", null ],
       [ "\u202AAspose\\Barcode\\Generation\\MaxiCodeExtCodetextBuilder", "d5/d1d/classAspose_1_1Barcode_1_1Generation_1_1MaxiCodeExtCodetextBuilder.html", null ],
@@ -131,10 +139,14 @@ var hierarchy =
     [ "\u202AAspose\\Barcode\\Generation\\FontMode", "da/d5b/classAspose_1_1Barcode_1_1Generation_1_1FontMode.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\FontStyle", "d6/da9/classAspose_1_1Barcode_1_1Generation_1_1FontStyle.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\GraphicsUnit", "dd/d24/classAspose_1_1Barcode_1_1Generation_1_1GraphicsUnit.html", null ],
+    [ "\u202AAspose\\Barcode\\ComplexBarcode\\GS1BarcodeTypeValidator", "d6/dd0/classAspose_1_1Barcode_1_1ComplexBarcode_1_1GS1BarcodeTypeValidator.html", null ],
+    [ "\u202AAspose\\Barcode\\ComplexBarcode\\GS1ParseResult", "d9/ddd/classAspose_1_1Barcode_1_1ComplexBarcode_1_1GS1ParseResult.html", null ],
+    [ "\u202AAspose\\Barcode\\Generation\\GS1ValidationLevel", "da/dd5/classAspose_1_1Barcode_1_1Generation_1_1GS1ValidationLevel.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\HanXinEncodeMode", "d1/d18/classAspose_1_1Barcode_1_1Generation_1_1HanXinEncodeMode.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\HanXinErrorLevel", "d4/d3f/classAspose_1_1Barcode_1_1Generation_1_1HanXinErrorLevel.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\HanXinExtCodetextBuilder", "d7/d49/classAspose_1_1Barcode_1_1Generation_1_1HanXinExtCodetextBuilder.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\HanXinExtCodetextBuilderType", "d5/d5c/classAspose_1_1Barcode_1_1Generation_1_1HanXinExtCodetextBuilderType.html", null ],
+    [ "\u202AAspose\\Barcode\\Generation\\HanXinModes", "d2/daa/classAspose_1_1Barcode_1_1Generation_1_1HanXinModes.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\HanXinVersion", "dc/d48/classAspose_1_1Barcode_1_1Generation_1_1HanXinVersion.html", null ],
     [ "\u202AAspose\\Barcode\\ComplexBarcode\\HIBCLICDateFormat", "de/d2b/classAspose_1_1Barcode_1_1ComplexBarcode_1_1HIBCLICDateFormat.html", null ],
     [ "\u202AAspose\\Barcode\\ComplexBarcode\\HIBCPASDataLocation", "dc/d0e/classAspose_1_1Barcode_1_1ComplexBarcode_1_1HIBCPASDataLocation.html", null ],
@@ -151,14 +163,13 @@ var hierarchy =
     [ "\u202AAspose\\Barcode\\ComplexBarcode\\MaxiCodeSecondMessageType", "d2/dc7/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MaxiCodeSecondMessageType.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\MicroQRVersion", "dc/da5/classAspose_1_1Barcode_1_1Generation_1_1MicroQRVersion.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\PatchFormat", "d7/db5/classAspose_1_1Barcode_1_1Generation_1_1PatchFormat.html", null ],
-    [ "\u202AAspose\\Barcode\\Generation\\Pdf417CompactionMode", "d0/d32/classAspose_1_1Barcode_1_1Generation_1_1Pdf417CompactionMode.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\Pdf417EncodeMode", "dd/d2c/classAspose_1_1Barcode_1_1Generation_1_1Pdf417EncodeMode.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\Pdf417ErrorLevel", "dc/d80/classAspose_1_1Barcode_1_1Generation_1_1Pdf417ErrorLevel.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\Pdf417MacroTerminator", "da/d73/classAspose_1_1Barcode_1_1Generation_1_1Pdf417MacroTerminator.html", null ],
     [ "\u202AAspose\\Barcode\\ComplexBarcode\\QrBillStandardVersion", "d6/d2e/classAspose_1_1Barcode_1_1ComplexBarcode_1_1QrBillStandardVersion.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\QREncodeMode", "dc/dd9/classAspose_1_1Barcode_1_1Generation_1_1QREncodeMode.html", null ],
-    [ "\u202AAspose\\Barcode\\Generation\\QREncodeType", "d1/d49/classAspose_1_1Barcode_1_1Generation_1_1QREncodeType.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\QRErrorLevel", "d1/deb/classAspose_1_1Barcode_1_1Generation_1_1QRErrorLevel.html", null ],
+    [ "\u202AAspose\\Barcode\\Generation\\QrExtCompactionMode", "de/d93/classAspose_1_1Barcode_1_1Generation_1_1QrExtCompactionMode.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\QRVersion", "dc/d74/classAspose_1_1Barcode_1_1Generation_1_1QRVersion.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\RectMicroQRVersion", "df/d49/classAspose_1_1Barcode_1_1Generation_1_1RectMicroQRVersion.html", null ],
     [ "\u202AAspose\\Barcode\\Generation\\SvgColorMode", "d7/d27/classAspose_1_1Barcode_1_1Generation_1_1SvgColorMode.html", null ],
@@ -171,9 +182,7 @@ var hierarchy =
     [ "\u202AAspose\\Barcode\\ComplexBarcode\\USADriveIdSex", "d8/db4/classAspose_1_1Barcode_1_1ComplexBarcode_1_1USADriveIdSex.html", null ],
     [ "\u202AAspose\\Barcode\\Recognition\\XDimensionMode", "d5/daf/classAspose_1_1Barcode_1_1Recognition_1_1XDimensionMode.html", null ],
     [ "\u202AException", null, [
+      [ "\u202AAspose\\Barcode\\Internal\\BarcodeException", "da/d92/classAspose_1_1Barcode_1_1Internal_1_1BarcodeException.html", null ],
       [ "\u202AAspose\\Barcode\\Recognition\\RecognitionAbortedException", "d6/dda/classAspose_1_1Barcode_1_1Recognition_1_1RecognitionAbortedException.html", null ]
-    ] ],
-    [ "\u202AException", null, [
-      [ "\u202AAspose\\Barcode\\Internal\\BarcodeException", "da/d92/classAspose_1_1Barcode_1_1Internal_1_1BarcodeException.html", null ]
     ] ]
 ];

@@ -118,13 +118,13 @@ class MaxiCodeSecondMessageDTO
                 case 3:
                     if ($ftype == TType::LST) {
                         $this->identifiers = array();
-                        $_size70 = 0;
-                        $_etype73 = 0;
-                        $xfer += $input->readListBegin($_etype73, $_size70);
-                        for ($_i74 = 0; $_i74 < $_size70; ++$_i74) {
-                            $elem75 = null;
-                            $xfer += $input->readString($elem75);
-                            $this->identifiers []= $elem75;
+                        $_size95 = 0;
+                        $_etype98 = 0;
+                        $xfer += $input->readListBegin($_etype98, $_size95);
+                        for ($_i99 = 0; $_i99 < $_size95; ++$_i99) {
+                            $elem100 = null;
+                            $xfer += $input->readString($elem100);
+                            $this->identifiers []= $elem100;
                         }
                         $xfer += $input->readListEnd();
                     } else {
@@ -168,8 +168,8 @@ class MaxiCodeSecondMessageDTO
             }
             $xfer += $output->writeFieldBegin('identifiers', TType::LST, 3);
             $output->writeListBegin(TType::STRING, count($this->identifiers));
-            foreach ($this->identifiers as $iter76) {
-                $xfer += $output->writeString($iter76);
+            foreach ($this->identifiers as $iter101) {
+                $xfer += $output->writeString($iter101);
             }
             $output->writeListEnd();
             $xfer += $output->writeFieldEnd();

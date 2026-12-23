@@ -37,10 +37,20 @@ class BarcodeSettingsDTO
             'type' => TType::BOOL,
         ),
         4 => array(
+            'var' => 'onlyRequestedTypes',
+            'isRequired' => false,
+            'type' => TType::BOOL,
+        ),
+        5 => array(
             'var' => 'australiaPost',
             'isRequired' => false,
             'type' => TType::STRUCT,
             'class' => '\Aspose\Barcode\Bridge\AustraliaPostSettingsDTO',
+        ),
+        6 => array(
+            'var' => 'calculateSymbolQuality',
+            'isRequired' => false,
+            'type' => TType::BOOL,
         ),
     );
 
@@ -57,9 +67,17 @@ class BarcodeSettingsDTO
      */
     public $detectEncoding = null;
     /**
+     * @var bool
+     */
+    public $onlyRequestedTypes = null;
+    /**
      * @var \Aspose\Barcode\Bridge\AustraliaPostSettingsDTO
      */
     public $australiaPost = null;
+    /**
+     * @var bool
+     */
+    public $calculateSymbolQuality = null;
 
     public function __construct($vals = null)
     {
@@ -73,8 +91,14 @@ class BarcodeSettingsDTO
             if (isset($vals['detectEncoding'])) {
                 $this->detectEncoding = $vals['detectEncoding'];
             }
+            if (isset($vals['onlyRequestedTypes'])) {
+                $this->onlyRequestedTypes = $vals['onlyRequestedTypes'];
+            }
             if (isset($vals['australiaPost'])) {
                 $this->australiaPost = $vals['australiaPost'];
+            }
+            if (isset($vals['calculateSymbolQuality'])) {
+                $this->calculateSymbolQuality = $vals['calculateSymbolQuality'];
             }
         }
     }
@@ -120,9 +144,23 @@ class BarcodeSettingsDTO
                     }
                     break;
                 case 4:
+                    if ($ftype == TType::BOOL) {
+                        $xfer += $input->readBool($this->onlyRequestedTypes);
+                    } else {
+                        $xfer += $input->skip($ftype);
+                    }
+                    break;
+                case 5:
                     if ($ftype == TType::STRUCT) {
                         $this->australiaPost = new \Aspose\Barcode\Bridge\AustraliaPostSettingsDTO();
                         $xfer += $this->australiaPost->read($input);
+                    } else {
+                        $xfer += $input->skip($ftype);
+                    }
+                    break;
+                case 6:
+                    if ($ftype == TType::BOOL) {
+                        $xfer += $input->readBool($this->calculateSymbolQuality);
                     } else {
                         $xfer += $input->skip($ftype);
                     }
@@ -156,12 +194,22 @@ class BarcodeSettingsDTO
             $xfer += $output->writeBool($this->detectEncoding);
             $xfer += $output->writeFieldEnd();
         }
+        if ($this->onlyRequestedTypes !== null) {
+            $xfer += $output->writeFieldBegin('onlyRequestedTypes', TType::BOOL, 4);
+            $xfer += $output->writeBool($this->onlyRequestedTypes);
+            $xfer += $output->writeFieldEnd();
+        }
         if ($this->australiaPost !== null) {
             if (!is_object($this->australiaPost)) {
                 throw new TProtocolException('Bad type in structure.', TProtocolException::INVALID_DATA);
             }
-            $xfer += $output->writeFieldBegin('australiaPost', TType::STRUCT, 4);
+            $xfer += $output->writeFieldBegin('australiaPost', TType::STRUCT, 5);
             $xfer += $this->australiaPost->write($output);
+            $xfer += $output->writeFieldEnd();
+        }
+        if ($this->calculateSymbolQuality !== null) {
+            $xfer += $output->writeFieldBegin('calculateSymbolQuality', TType::BOOL, 6);
+            $xfer += $output->writeBool($this->calculateSymbolQuality);
             $xfer += $output->writeFieldEnd();
         }
         $xfer += $output->writeFieldStop();

@@ -2,7 +2,7 @@
 
 namespace Aspose\Barcode\Recognition;
 
-use Aspose\Barcode\Exception;
+use Exception;
 use Aspose\Barcode\Internal\BarcodeException;
 use Aspose\Barcode\Internal\ThriftConnection;
 
@@ -237,6 +237,11 @@ class DecodeType
      * Specifies that the data should be decoded with { <b>Australia Post</b>} barcode specification
      */
     const AUSTRALIA_POST = 37;
+
+    /**
+     * Specifies that the data should be decoded with <b>Japan Post</b> barcode specification
+     */
+    const JAPAN_POST = 84;
 
     /**
      * Specifies that the data should be decoded with { <b>Postnet</b>} barcode specification

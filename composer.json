@@ -12,15 +12,20 @@
 	],
 	"homepage": "https://products.aspose.com/barcode/php-java/",
 	"require": {
-		"php": ">=7.4",
-		"apache/thrift": "^0.20.0",
+		"php": ">=8.3",
+		"apache/thrift": "^0.25.0",
 		"ext-gd": "*"
 	},
-  "autoload": {
-    "psr-4": {
-      "Aspose\\Barcode\\": "lib/"
-    }
-  },
+	"autoload": {
+		"psr-4": {
+			"Aspose\\Barcode\\": "lib/"
+		}
+	},
 	"minimum-stability": "stable",
-	"prefer-stable": true
+	"prefer-stable": true,
+	"config": {
+		"allow-plugins": {
+			"php-http/discovery": true
+		}
+	}
 }

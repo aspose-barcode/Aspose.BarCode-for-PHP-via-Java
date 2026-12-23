@@ -22,7 +22,7 @@ class USADriveIdJurisdSubfile  implements Communicator
     }
 
     /**
-     * @param mixed $addressDto
+     * @param $usaDriveIdJurisdSubfileDto The jurisdiction subfile data.
      */
     public function setUSADriveIdJurisdSubfileDto(\Aspose\Barcode\Bridge\USADriveIdJurisdSubfileDTO $usaDriveIdJurisdSubfileDto): void
     {
@@ -58,12 +58,10 @@ class USADriveIdJurisdSubfile  implements Communicator
     }
 
     /**
-    * <p>
-    * Indexing by 3-letter element id
-    * </p>
-    * @return DataElement DataElement
-    * @param string|int  id 3-letter element id
-    */
+     * Looks up a data element.
+     * @param $key Element identifier or index.
+     * @return DataElement|null The matching element, if available.
+     */
     public function get_Item($key) : ?DataElement
     {
         if (is_string($key)) {
@@ -89,11 +87,10 @@ class USADriveIdJurisdSubfile  implements Communicator
     }
 
     /**
-    * <p>
-    * Indexing by 3-letter element id
-    * </p>
-    * @param string|int id 3-letter element id
-    */
+     * Assigns a data element.
+     * @param $key Element identifier or index.
+     * @param $value The data element to assign.
+     */
     public function set_Item($key, DataElement $value) : void
     {
         if (is_string($key))
@@ -168,7 +165,7 @@ class USADriveIdJurisdSubfile  implements Communicator
         * Tries to remove element at index
         * </p>
     * @return bool true if successful, false if out of range
-    * @param int|string index index number
+    * @param $index The index or identifier of the element to remove.
     */
     public function remove($index) : bool
     {
@@ -251,7 +248,7 @@ class USADriveIdJurisdSubfile  implements Communicator
     {
         // Try to find an existing element by ElementID
         for ($i = 0, $n = sizeof($this->getUSADriveIdJurisdSubfileDto()->dataElements); $i < $n; $i++) {
-            /** @var DataElement $x */
+            /* @var DataElement $x */
             $x = $this->getUSADriveIdJurisdSubfileDto()->dataElements[$i];
             if ($x !== null && $x->elementID === $id) {
                 $x->setValue($value);

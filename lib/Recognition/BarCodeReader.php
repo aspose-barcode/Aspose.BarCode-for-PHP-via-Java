@@ -3,7 +3,7 @@
 namespace Aspose\Barcode\Recognition;
 
 use Aspose\Barcode\Bridge\BarcodeReaderDTO;
-use Aspose\Barcode\Exception;
+use Exception;
 use Aspose\Barcode\Internal\BarcodeException;
 use Aspose\Barcode\Internal\CommonUtility;
 use Aspose\Barcode\Internal\Communicator;
@@ -15,15 +15,11 @@ use RuntimeException;
 use TypeError;
 
 /**
- * BarCodeReader encapsulates an image which may contain one or several barcodes, it then can perform ReadBarCodes operation to detect barcodes.
- *
- * This sample shows how to detect Code39 and Code128 barcodes.
+ * Recognizes barcodes in an image.
  * @code
- * $reader = new BarCodeReader("test.png", DecodeType::CODE_39_STANDARD, DecodeType::CODE_128);
- * foreach($reader->readBarCodes() as $result)
- * {
- *    print("BarCode Type: ".$result->getCodeTypeName());
- *    print("BarCode CodeText: ".$result->getCodeText());
+ * $reader = new BarCodeReader("test.png", null, [DecodeType::CODE_39, DecodeType::CODE_128]);
+ * foreach ($reader->readBarCodes() as $result) {
+ *     echo $result->getCodeText(), PHP_EOL;
  * }
  * @endcode
  */
@@ -85,8 +81,8 @@ class BarCodeReader implements Communicator
      */
     private function initializeImageRelatedFields(): void
     {
-        $this->barCodeReaderDto->base64Image = CommonUtility::convertImageResourceToBinared($this->imageResource);
-        $this->barCodeReaderDto->areas = CommonUtility::convertAreasToStringFormattedAreas($this->areas);
+        $this->barCodeReaderDto->imageData = CommonUtility::convertImageResourceToBinary($this->imageResource);
+        $this->barCodeReaderDto->areas = CommonUtility::convertAreasToIntArray($this->areas);
     }
 
     /**
@@ -98,7 +94,8 @@ class BarCodeReader implements Communicator
         if (is_null($decodeTypes))
         {
             $decodeTypes = [DecodeType::ALL_SUPPORTED_TYPES];
-        } elseif (is_int($decodeTypes))
+        }
+        elseif (is_int($decodeTypes))
         {
             $decodeTypes = [$decodeTypes];
             $this->decodeTypes = $decodeTypes;
@@ -109,7 +106,7 @@ class BarCodeReader implements Communicator
 
         if (CommonUtility::isClassContainsConstantValueFromArray(DecodeType::class, $decodeTypes))
         {
-            $this->barCodeReaderDto->barCodeDecodeTypes = $decodeTypes;
+            $this->barCodeReaderDto->barCodeReadType = $decodeTypes;
         }
     }
 
@@ -138,7 +135,7 @@ class BarCodeReader implements Communicator
         {
             foreach ($decodeTypes as $decodeType)
             {
-                if (DecodeType::containsAny($decodeType, $this->getBarCodeReaderDto()->barCodeDecodeTypes))
+                if (DecodeType::containsAny($decodeType, $this->getBarCodeReaderDto()->barCodeReadType))
                     return true;
             }
             return false;
@@ -157,20 +154,16 @@ class BarCodeReader implements Communicator
     }
 
     /**
-     * Reads BarCodeResult from the image.
-     *
+     * Recognizes barcodes using the current image and reader settings.
      * @code
-     * This sample shows how to read barcodes with BarCodeReader
-     * $reader = new BarCodeReader("test.png", null, array(DecodeType::CODE_39, DecodeType::CODE_128));
-     * foreach($reader->readBarCodes() as $result)
-     *    print("BarCode CodeText: ".$result->getCodeText());
-     * $reader = new BarCodeReader("test.png", null, array(DecodeType::CODE_39, DecodeType::CODE_128));
-     * $reader->readBarCodes();
-     * for($i = 0; $reader->getFoundCount() > $i; ++$i)
-     *    print("BarCode CodeText: ".$reader->getFoundBarCodes()[i]->getCodeText());
-     *
-     * @return array of recognized {@code BarCodeResult}s on the image. If nothing is recognized, zero array is returned.
-     * @throws BarcodeException
+     * $reader = new BarCodeReader("test.png", null, DecodeType::QR);
+     * foreach ($reader->readBarCodes() as $result) {
+     *     echo $result->getCodeText(), PHP_EOL;
+     * }
+     * @endcode
+     * @param $passLicense Whether to pass the configured license with this request.
+     * @return BarCodeResult[] Recognized barcodes, or an empty array if none were found.
+     * @throws BarcodeException If recognition fails.
      */
     public function readBarCodes(bool $passLicense = false): array
     {
@@ -200,7 +193,7 @@ class BarCodeReader implements Communicator
      *
      * This sample shows how to read barcodes with BarCodeReader
      * @code
-     * $reader = new BarCodeReader("test.png", DecodeType::CODE_39, DecodeType::CODE_128);
+     * $reader = new BarCodeReader("test.png", null, [DecodeType::CODE_39, DecodeType::CODE_128]);
      * $reader->readBarCodes();
      * for($i = 0; $reader->getFoundCount() > $i; ++$i)
      * {
@@ -226,7 +219,7 @@ class BarCodeReader implements Communicator
      * Gets the timeout of recognition process in milliseconds.
      *
      * @code
-     * $reader = new BarCodeReader("test.png");
+     * $reader = new BarCodeReader("test.png", null, DecodeType::QR);
      * $reader->setTimeout(5000);
      * foreach($reader->readBarCodes() as $result)
      *    print("BarCode CodeText: ".$result->getCodeText());
@@ -242,7 +235,7 @@ class BarCodeReader implements Communicator
      * Sets the timeout of recognition process in milliseconds.
      *
      * @code
-     * $reader = new BarCodeReader("test.png");
+     * $reader = new BarCodeReader("test.png", null, DecodeType::QR);
      * $reader->setTimeout(5000);
      * foreach($reader->readBarCodes() as $result)
      *    print("BarCode CodeText: ".$result->getCodeText());
@@ -259,10 +252,10 @@ class BarCodeReader implements Communicator
      *
      * This sample shows how to read barcodes with BarCodeReader
      * @code
-     * $reader = new BarCodeReader("test.png", null, DecodeType::CODE_39, DecodeType::CODE_128);
+     * $reader = new BarCodeReader("test.png", null, [DecodeType::CODE_39, DecodeType::CODE_128]);
      * $reader->readBarCodes();
      * for($i = 0; $reader->getFoundCount() > $i; ++$i)
-     *    print("BarCode CodeText: ".$reader->getFoundBarCodes()[i]->getCodeText());
+     *    print("BarCode CodeText: ".$reader->getFoundBarCodes()[$i]->getCodeText());
      * @endcode
      * Value: The recognized barcodes count
      */
@@ -272,30 +265,8 @@ class BarCodeReader implements Communicator
     }
 
     /**
-     * QualitySettings allows to configure recognition quality and speed manually.
-     * You can quickly set up QualitySettings by embedded presets: HighPerformance, NormalQuality,
-     * HighQuality, MaxBarCodes or you can manually configure separate options.
-     * Default value of QualitySettings is NormalQuality.
-     * @code
-     * This sample shows how to use QualitySettings with BarCodeReader
-     *
-     * $reader = new BarCodeReader("test.png");
-     *  //set high performance mode
-     * $reader->setQualitySettings(QualitySettings::getHighPerformance());
-     * foreach($reader->readBarCodes() as $result)
-     *   print("BarCode CodeText: ".$result->getCodeText());
-     * $reader = new BarCodeReader("test.png", null, array(DecodeType::CODE_39, DecodeType::CODE_128));
-     * //normal quality mode is set by default
-     * foreach($reader->readBarCodes() as $result)
-     *   print("BarCode CodeText: ".$result->getCodeText());
-     * $reader = new BarCodeReader("test.png", null, array(DecodeType::CODE_39, DecodeType::CODE_128));
-     * //set high performance mode
-     * $reader->setQualitySettings(QualitySettings::getHighPerformance());
-     * //set separate options
-     * foreach($reader->readBarCodes() as $result)
-     *   print("BarCode CodeText: ".$result->getCodeText());
-     *
-     * @return QualitySettings to configure recognition quality and speed.
+     * Gets the settings that control recognition speed and accuracy.
+     * @return QualitySettings Current recognition settings.
      */
     public final function getQualitySettings(): QualitySettings
     {
@@ -303,30 +274,13 @@ class BarCodeReader implements Communicator
     }
 
     /**
-     * QualitySettings allows to configure recognition quality and speed manually.
-     * You can quickly set up QualitySettings by embedded presets: HighPerformance, NormalQuality,
-     * HighQuality, MaxBarCodes or you can manually configure separate options.
-     * Default value of QualitySettings is NormalQuality.
+     * Applies settings that control recognition speed and accuracy.
      * @code
-     * This sample shows how to use QualitySettings with BarCodeReader
-     *
-     * $reader = new BarCodeReader("test.png");
-     *  //set high performance mode
+     * $reader = new BarCodeReader("test.png", null, DecodeType::QR);
      * $reader->setQualitySettings(QualitySettings::getHighPerformance());
-     * foreach($reader->readBarCodes() as $result)
-     *   print("BarCode CodeText: ".$result->getCodeText());
-     * $reader = new BarCodeReader("test.png", null, array(DecodeType::CODE_39, DecodeType::CODE_128));
-     * //normal quality mode is set by default
-     * foreach($reader->readBarCodes() as $result)
-     *   print("BarCode CodeText: ".$result->getCodeText());
-     * $reader = new BarCodeReader("test.png", null, array(DecodeType::CODE_39, DecodeType::CODE_128));
-     * //set high performance mode
-     * $reader->setQualitySettings(QualitySettings::getHighPerformance());
-     * //set separate options
-     * foreach($reader->readBarCodes() as $result)
-     *   print("BarCode CodeText: ".$result->getCodeText());
-     *
-     * @param QualitySettings $qualitySettings
+     * @endcode
+     * @param $qualitySettings The recognition settings to apply.
+     * @return void
      */
     public function setQualitySettings(QualitySettings $qualitySettings): void
     {
@@ -335,8 +289,15 @@ class BarCodeReader implements Communicator
     }
 
     /**
-     * The main BarCode decoding parameters. Contains parameters which make influence on recognized data.
-     * @return BarcodeSettings  BarCode decoding parameters
+     * Gets the decoding settings. Enable QR Code quality calculation before recognition.
+     * @code
+     * $reader = new BarCodeReader("test.png", null, DecodeType::QR);
+     * $reader->getBarcodeSettings()->setCalculateSymbolQuality(true);
+     * foreach ($reader->readBarCodes() as $result) {
+     *     echo $result->getIsoSymbolQuality()->getTwoDimensional()->getGrade(), PHP_EOL;
+     * }
+     * @endcode
+     * @return BarcodeSettings Current decoding settings.
      */
     public function getBarcodeSettings(): BarcodeSettings
     {
@@ -344,35 +305,25 @@ class BarCodeReader implements Communicator
     }
 
     /**
-     * Sets bitmap image and areas for recognition.
-     * Must be called before ReadBarCodes() method.
-     *
-     * This sample shows how to detect Code39 and Code128 barcodes.
+     * Sets an image and optional recognition areas.
      * @code
-     * $bmp = "test.png";
-     * $reader = new BarCodeReader();
-     * $reader->setBarCodeReadType(array(DecodeType::CODE_39, DecodeType::CODE_128));
-     * $width, $height;
-     * list($width, $height) = getimagesize('path_to_image')
-     * $reader->setBarCodeImage($bmp, new Rectangle[] { new Rectangle(0, 0, $width, $height) });
-     * foreach($reader->readBarCodes() as $result)
-     * {
-     *    print("BarCode Type: ".$result->getCodeTypeName());
-     *    print("BarCode CodeText: ".$result->getCodeText());
-     * }
+     * $reader = new BarCodeReader(null, null, null);
+     * $reader->setBarCodeReadType(DecodeType::QR);
+     * $reader->setBarCodeImage("test.png");
+     * $results = $reader->readBarCodes();
      * @endcode
-     * @param $imageResource
-     * @param Rectangle|null ...$areas areas list for recognition
-     * @throws BarcodeException
+     * @param $imageResource The image to recognize.
+     * @param $areas Optional rectangular regions of the image.
+     * @throws BarcodeException If the image cannot be loaded.
      */
     public final function setBarCodeImage($imageResource, ?Rectangle ...$areas): void
     {
         try
         {
-            $this->barCodeReaderDto->base64Image = CommonUtility::convertImageResourceToBinared($imageResource);
-            $this->barCodeReaderDto->areas = CommonUtility::convertAreasToStringFormattedAreas($areas);
-            if (is_null($this->barCodeReaderDto->barCodeDecodeTypes) || sizeof($this->barCodeReaderDto->barCodeDecodeTypes) == 0)
-                $this->barCodeReaderDto->barCodeDecodeTypes = array(DecodeType::ALL_SUPPORTED_TYPES);
+            $this->barCodeReaderDto->imageData = CommonUtility::convertImageResourceToBinary($imageResource);
+            $this->barCodeReaderDto->areas = CommonUtility::convertAreasToIntArray($areas);
+            if (is_null($this->barCodeReaderDto->barCodeReadType) || sizeof($this->barCodeReaderDto->barCodeReadType) == 0)
+                $this->barCodeReaderDto->barCodeReadType = array(DecodeType::ALL_SUPPORTED_TYPES);
         }
         catch (Exception $ex)
         {
@@ -381,23 +332,22 @@ class BarCodeReader implements Communicator
     }
 
     /**
-     * Sets SingleDecodeType type array for recognition.
-     * Must be called before readBarCodes() method.
-     *
-     * This sample shows how to detect Code39 and Code128 barcodes.
-     *
+     * Gets the decode type of the input barcode decoding
+     * @returns {*}
+     */
+     public function getBarCodeReadType(): array
+     {
+         return $this->barCodeReaderDto->barCodeReadType;
+     }
+
+    /**
+     * Sets the barcode types to recognize.
      * @code
-     * $reader = new BarCodeReader();
-     * $reader->setBarCodeReadType(DecodeType::CODE_39_STANDARD, DecodeType::CODE_128);
-     * $reader->setBarCodeImage("test.png");
-     * foreach($reader->readBarCodes() as $result)
-     * {
-     *     print("BarCode Type: ".$result->getCodeTypeName());
-     *     print("BarCode CodeText: ".$result->getCodeText());
-     * }
+     * $reader = new BarCodeReader("test.png", null, DecodeType::QR);
+     * $reader->setBarCodeReadType(DecodeType::QR, DecodeType::CODE_128);
+     * $results = $reader->readBarCodes();
      * @endcode
-     *
-     * @param array $types The SingleDecodeType type array to read.
+     * @param $types One or more DecodeType integer constants.
      */
     public function setBarCodeReadType(int ...$types): void
     {
@@ -406,9 +356,12 @@ class BarCodeReader implements Communicator
             {
                 throw new TypeError("Argument 1 passed to BarCodeReader::setBarCodeReadType() must be of the type int");
             }
-        $this->barCodeReaderDto->barCodeDecodeTypes = $types;
+        $this->barCodeReaderDto->barCodeReadType = $types;
     }
 
+    /**
+     * @deprecated Use getBarCodeReadType() instead.
+     */
     public function getBarCodeDecodeType(): array
     {
         return $this->decodeTypes;
@@ -443,27 +396,88 @@ class BarCodeReader implements Communicator
     }
 
     /**
-     * Import BarCode properties from xml file
-     * @param string $resource The name of the xml file or path to http resource
-     * @return BarCodeReader
-     * @throws BarcodeException
+     * Imports barcode reader properties from an XML file or HTTP resource.
+     *
+     * @param string $resource The path to an XML file or an HTTP resource URL.
+     * @return BarCodeReader The barcode reader with imported properties.
+     * @throws BarcodeException If the resource does not exist, cannot be read,
+     *                          is empty, or contains invalid XML data.
      */
     public static function importFromXml(string $resource): BarCodeReader
     {
         try
         {
-            if (CommonUtility::isPath($resource))
+            if (trim($resource) === "")
             {
-                $resource = fopen($resource, "r");
+                throw new BarcodeException("The XML resource path cannot be empty.");
             }
-            $xmlData = (stream_get_contents($resource));
+
+            $isUrl = preg_match('~^https?://~i', $resource) === 1;
+
+            if ($isUrl)
+            {
+                if (filter_var($resource, FILTER_VALIDATE_URL) === false)
+                {
+                    throw new BarcodeException("Invalid XML resource URL.");
+                }
+            }
+            else
+            {
+                if (!file_exists($resource))
+                {
+                    throw new BarcodeException("XML file does not exist: " . $resource);
+                }
+
+                if (!is_file($resource))
+                {
+                    throw new BarcodeException("The specified path is not a file: " . $resource);
+                }
+
+                if (!is_readable($resource))
+                {
+                    throw new BarcodeException("XML file is not readable: " . $resource);
+                }
+            }
+
+            $xmlData = @file_get_contents($resource);
+
+            if ($xmlData === false)
+            {
+                throw new BarcodeException(
+                    $isUrl
+                        ? "Failed to read XML data from the specified URL."
+                        : "Failed to read XML file: " . $resource
+                );
+            }
+
+            // Remove UTF-8 BOM if present.
+            if (substr($xmlData, 0, 3) === "\xEF\xBB\xBF")
+            {
+                $xmlData = substr($xmlData, 3);
+            }
+
+            if (trim($xmlData) === "")
+            {
+                throw new BarcodeException("The specified XML resource is empty.");
+            }
+
             $thriftConnection = new ThriftConnection();
             $client = $thriftConnection->openConnection();
 
-            $barCodeReaderDto = $client->BarcodeReader_importFromXml($xmlData);
-            $thriftConnection->closeConnection();
+            try
+            {
+                $barCodeReaderDto = $client->BarcodeReader_importFromXml($xmlData);
+            }
+            finally
+            {
+                $thriftConnection->closeConnection();
+            }
 
             return BarCodeReader::construct($barCodeReaderDto);
+        }
+        catch (BarcodeException $ex)
+        {
+            throw $ex;
         }
         catch (\Throwable $ex)
         {
@@ -475,6 +489,7 @@ class BarCodeReader implements Communicator
     {
         $barcodeReader = new BarCodeReader(null, null, null);
         $barcodeReader->setBarCodeReaderDto($barCodeReaderDto);
+        $barcodeReader->initFieldsFromDto();
         return $barcodeReader;
     }
 }

@@ -44,16 +44,16 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"annotated.html",
-"d1/db6/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MaxiCodeCodetextMode3.html#ab6235eef037f9b18ddc7ecfeccb752aa",
-"d2/dcf/classAspose_1_1Barcode_1_1Generation_1_1BarcodeParameters.html#ad3b4798d2ab4f7d5b085d59f2fb3b4f1",
-"d5/d76/classAspose_1_1Barcode_1_1Generation_1_1CaptionParameters.html#a2e9ae8f3d27f4b32764a0d558429f8ca",
-"d7/db1/classAspose_1_1Barcode_1_1Generation_1_1CodabarParameters.html#a486f3bf58e6cdb5a80035b301f7002f4",
-"d9/dd8/classAspose_1_1Barcode_1_1Recognition_1_1DataMatrixExtendedParameters.html#a8a59f41650595b166ad91832df90bc8c",
-"dc/d48/classAspose_1_1Barcode_1_1Generation_1_1HanXinVersion.html#ad0b73e6c95e92ee5fa7f75a07a0813bb",
-"dd/d70/classAspose_1_1Barcode_1_1Generation_1_1Pdf417Parameters.html#a540e9c8186f4a2ad81c62779b3551735",
-"de/d74/classAspose_1_1Barcode_1_1ComplexBarcode_1_1MaxiCodeCodetextMode2.html#a31ea2cb75dd61ffcd59f8ec8d45ad388",
-"df/dd3/classAspose_1_1Barcode_1_1ComplexBarcode_1_1OptionalFields.html#a7814b357f9c0c1a31c69860b97ae64bc"
+"",
+"d1/db4/classAspose_1_1Barcode_1_1Recognition_1_1CustomerInformationInterpretingType.html",
+"d2/daa/classAspose_1_1Barcode_1_1Generation_1_1HanXinModes.html#ac0947e3ae0bbeebf98216e51fdf14cf0",
+"d4/d95/classAspose_1_1Barcode_1_1Generation_1_1MaxiCodeMode.html#a230e8e38aa7fb3bc73118cc72fd9ba5d",
+"d7/d8b/classAspose_1_1Barcode_1_1Generation_1_1DataMatrixVersion.html#a453dd7a50941fa2b72ea5dbc706a4847",
+"d9/d38/classAspose_1_1Barcode_1_1Generation_1_1CodetextParameters.html#a9ae62b95d5c1a4649ed9a9d7374fa31f",
+"dc/d0f/classAspose_1_1Barcode_1_1Generation_1_1DataMatrixEccType.html#a47a2f33c82442170c77a7d09476aea1a",
+"dc/dee/classAspose_1_1Barcode_1_1Generation_1_1DataMatrixParameters.html#abacb22661cf5b9d03e28bc8ef2b48cc3",
+"de/d2a/classAspose_1_1Barcode_1_1Generation_1_1EncodeTypes.html#a02f4c0a0ec1919da7d3b29062e5e4f9e",
+"df/d49/classAspose_1_1Barcode_1_1Generation_1_1RectMicroQRVersion.html#ab439d2d4aa715b6130479adc21f01a0b"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

@@ -1,6 +1,7 @@
 var classAspose_1_1Barcode_1_1ComplexBarcode_1_1USADriveIdJurisdSubfile =
 [
     [ "\u202A__construct", "d2/d55/classAspose_1_1Barcode_1_1ComplexBarcode_1_1USADriveIdJurisdSubfile.html#ad996a1ee284f778cc39c5b30577685ad", null ],
+    [ "\u202AaddOrReplace", "d2/d55/classAspose_1_1Barcode_1_1ComplexBarcode_1_1USADriveIdJurisdSubfile.html#acf449d825f57e4c6b1dc0ad30e1d0362", null ],
     [ "\u202AaddOrReplaceDataElement", "d2/d55/classAspose_1_1Barcode_1_1ComplexBarcode_1_1USADriveIdJurisdSubfile.html#a37d954fa99bfdff16a6682a18ee2ecb2", null ],
     [ "\u202Aclear", "d2/d55/classAspose_1_1Barcode_1_1ComplexBarcode_1_1USADriveIdJurisdSubfile.html#a8048f204590fc9e65882ed71fd774fad", null ],
     [ "\u202AfindDataElement", "d2/d55/classAspose_1_1Barcode_1_1ComplexBarcode_1_1USADriveIdJurisdSubfile.html#a2e6914505852de15ec2067348d3ead14", null ],

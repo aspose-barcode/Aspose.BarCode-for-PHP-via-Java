@@ -87,13 +87,13 @@ class ExtCodeItemDTO
                 case 2:
                     if ($ftype == TType::LST) {
                         $this->arguments = array();
-                        $_size42 = 0;
-                        $_etype45 = 0;
-                        $xfer += $input->readListBegin($_etype45, $_size42);
-                        for ($_i46 = 0; $_i46 < $_size42; ++$_i46) {
-                            $elem47 = null;
-                            $xfer += $input->readString($elem47);
-                            $this->arguments []= $elem47;
+                        $_size60 = 0;
+                        $_etype63 = 0;
+                        $xfer += $input->readListBegin($_etype63, $_size60);
+                        for ($_i64 = 0; $_i64 < $_size60; ++$_i64) {
+                            $elem65 = null;
+                            $xfer += $input->readString($elem65);
+                            $this->arguments []= $elem65;
                         }
                         $xfer += $input->readListEnd();
                     } else {
@@ -125,8 +125,8 @@ class ExtCodeItemDTO
             }
             $xfer += $output->writeFieldBegin('arguments', TType::LST, 2);
             $output->writeListBegin(TType::STRING, count($this->arguments));
-            foreach ($this->arguments as $iter48) {
-                $xfer += $output->writeString($iter48);
+            foreach ($this->arguments as $iter66) {
+                $xfer += $output->writeString($iter66);
             }
             $output->writeListEnd();
             $xfer += $output->writeFieldEnd();
