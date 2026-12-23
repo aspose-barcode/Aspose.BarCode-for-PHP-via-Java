@@ -1,0 +1,28 @@
+var classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality =
+[
+    [ "\u202A__construct", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a493cb57b433e017d08ba6a24ca2208e5", null ],
+    [ "\u202AgetAxialNonuniformity", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a3696b1b2174594bacf0940e8ab39387d", null ],
+    [ "\u202AgetDecode", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#aee40945e7500c21044bd2195f6956682", null ],
+    [ "\u202AgetDetailedGrades", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a4377161b5180b8a7f99db62d7a6c2fa3", null ],
+    [ "\u202AgetFixedPatternDamage", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#af21b2ced5f3e66ef234cf1cc8c22c953", null ],
+    [ "\u202AgetGrade", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a7479709e608f03ba9c554fe674d6d778", null ],
+    [ "\u202AgetGridNonuniformity", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#ae7e031d9602f54499f739ccc927c6ed7", null ],
+    [ "\u202AgetModulation", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#afb5885b972de96ecd2d14122e62af25c", null ],
+    [ "\u202AgetPrintGrowthX", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a65b4f0d72d68fd05a51b5b07bb292159", null ],
+    [ "\u202AgetPrintGrowthY", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a0a4bba903c610456ff63a32244b19a04", null ],
+    [ "\u202AgetSymbolContrast", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#aa683931145363f8abf548fe5128fcb7e", null ],
+    [ "\u202AgetUnusedErrorCorrection", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a58c78c150283928d06afc770598ebfeb", null ],
+    [ "\u202AinitFieldsFromDto", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a98646f14d5ac5e41b2eafe22837a97c4", null ],
+    [ "\u202AobtainDto", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a9997080334583e1039fa3ada66e8c6d9", null ],
+    [ "\u202AsetAxialNonuniformity", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a06b7eb504cd5ecaa55b488f966e3b7e5", null ],
+    [ "\u202AsetDecode", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a5a9be7afe6187e14610dde1654046459", null ],
+    [ "\u202AsetDetailedGrades", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#ac588632f3994c1b87d6b182a695914f7", null ],
+    [ "\u202AsetFixedPatternDamage", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#afa038ac1e147851bf9081b14fd429692", null ],
+    [ "\u202AsetGrade", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a963b9f3c679fded1be52f704ef881e8f", null ],
+    [ "\u202AsetGridNonuniformity", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a0164f6b2616b0fa5a6e2c7904dca656c", null ],
+    [ "\u202AsetModulation", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#ad14efbfd00507b2db3c4a3a70fd1eaaf", null ],
+    [ "\u202AsetPrintGrowthX", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#adec68aab150a504d4b7a6e3b4ab73f83", null ],
+    [ "\u202AsetPrintGrowthY", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a9b6e6251b26632bb4575dbb7f0327576", null ],
+    [ "\u202AsetSymbolContrast", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#aa9ccb93215991f3b454aa13b3cf35170", null ],
+    [ "\u202AsetUnusedErrorCorrection", "d2/d77/classAspose_1_1Barcode_1_1Recognition_1_1Iso15415Quality.html#a3c6b8003456c0e57863a10b29ab3f32c", null ]
+];
